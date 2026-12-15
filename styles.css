@@ -524,6 +524,13 @@ h3 {
   font-size: 1.25rem;
 }
 
+.service-panel h3 {
+  margin: 18px 0 8px;
+  font-size: 0.98rem;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
 .service-list {
   display: grid;
   gap: 10px;
