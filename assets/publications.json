@@ -1,6 +1,26 @@
 {
-  "updated": "2026-10-02",
+  "updated": "2026-12-16",
   "papers": [
+    {
+      "id": "repalm-hand",
+      "title": "RePalm hand: Design and analysis of a novel dexterous hand with a spatial eight-bar kinematotropic palm",
+      "authors": [
+        "Xun Liu",
+        "Yize Wang",
+        "Zhihao Xia",
+        "Dan Zhang",
+        "Chunxu Tian"
+      ],
+      "year": 2027,
+      "date": "2027-03",
+      "onlineDate": "2026-12",
+      "kind": "journal",
+      "status": "published",
+      "venue": "Mechanism and Machine Theory",
+      "volume": "233",
+      "pages": "106723",
+      "doi": "10.1016/j.mechmachtheory.2026.106723"
+    },
     {
       "id": "kinematic-neural-networks",
       "title": "Kinematic Neural Networks: A New Paradigm for Embodied Mechanical Intelligence",

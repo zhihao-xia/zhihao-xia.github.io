@@ -10,6 +10,9 @@ const escape = (text = "") => String(text).replace(/[&<>"']/g, (char) => ({
 const dateLabel = (date) => new Date(`${date}T12:00:00Z`).toLocaleDateString("en-US", {
   month: "short", day: "numeric", year: "numeric", timeZone: "UTC",
 });
+const monthLabel = (date) => new Date(date).toLocaleDateString("en-US", {
+  month: "short", year: "numeric", timeZone: "UTC",
+});
 const authors = (paper) => paper.authors.map((name, index) => {
   const nameHtml = name === "Zhihao Xia" ? `<strong>${escape(name)}</strong>` : escape(name);
   const separator = index === 0 ? "" : index === paper.authors.length - 1 ? ", and " : ", ";
@@ -58,10 +61,14 @@ const publications = `<form class="publication-filters" id="publication-filters"
   </div>
 </div>`;
 
-const recent = `<div class="compact-publication-list">${["kinematic-neural-networks", "differentiable-kinematics", "physically-aware-design"].map((id) => {
+const recent = `<div class="compact-publication-list">${["repalm-hand", "kinematic-neural-networks", "differentiable-kinematics"].map((id) => {
   const paper = papers.find((p) => p.id === id);
+  const status = paper.status === "accepted" ? "Accepted" : paper.earlyAccess ? "Early Access" : "Published";
+  const label = paper.onlineDate
+    ? `Online ${monthLabel(paper.onlineDate)} · ${monthLabel(paper.date)} issue`
+    : `${status} · ${paper.year}`;
   return `<article class="compact-publication">
-    <p class="publication-meta">${paper.status === "accepted" ? "Accepted" : paper.earlyAccess ? "Early Access" : "Published"} · ${paper.year}</p>
+    <p class="publication-meta">${label}</p>
     <h3><a href="publications.html#${paper.id}">${escape(paper.title)}</a></h3>
     <p><em>${escape(paper.venue)}</em></p>
   </article>`;
